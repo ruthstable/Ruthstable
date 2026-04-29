@@ -1,0 +1,137 @@
+import React, { useState } from "react";
+import { Users, UtensilsCrossed, CreditCard, Phone, Instagram, MapPin, CalendarDays, Clock, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function RuthsTableOption2() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    guests: "",
+    date: "",
+    time: "",
+    preference: "",
+    note: "",
+  });
+
+  const whatsappNumber = "919811266627";
+  const paymentLink = "upi://pay?pa=9811266627@ptyes&pn=Ruth%27s%20Table&cu=INR";
+
+  const bookingText = encodeURIComponent(
+    `Hello Ruth's Table, I would like to book a table.\n\nName: ${form.name}\nPhone: ${form.phone}\nGuests: ${form.guests}\nDate: ${form.date}\nTime: ${form.time}\nPreference: ${form.preference}\nNotes: ${form.note}`
+  );
+
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  return (
+    <main className="min-h-screen bg-[#f7f1e8] text-[#2b2119]">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-8 py-7">
+        <div>
+          <div className="font-serif text-4xl italic leading-none">Ruth&apos;s Table</div>
+          <div className="mt-2 text-[10px] uppercase tracking-[0.45em]">Meals & Memories Are Made Here</div>
+        </div>
+        <nav className="hidden items-center gap-9 text-xs uppercase tracking-wide md:flex">
+          <a className="border-b border-[#2b2119] pb-1" href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#experience">Experience</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <Button className="rounded-none bg-[#d9c2a7] px-7 py-5 text-xs uppercase text-[#2b2119] hover:bg-[#c9ad8e]" asChild>
+          <a href="#booking">Book a Table</a>
+        </Button>
+      </header>
+
+      <section id="home" className="mx-auto grid max-w-7xl items-center gap-10 px-8 pb-14 pt-6 md:grid-cols-2">
+        <div>
+          <p className="mb-6 text-xs uppercase tracking-[0.22em]">Welcome to</p>
+          <h1 className="font-serif text-6xl leading-tight md:text-7xl">Ruth&apos;s Table</h1>
+          <div className="my-4 flex w-80 items-center gap-3"><span className="h-px flex-1 bg-[#9d8d7d]" /><span className="text-xs">♥</span><span className="h-px flex-1 bg-[#9d8d7d]" /></div>
+          <p className="font-serif text-xl italic">A warm table. A soulful meal.</p>
+          <p className="mt-5 max-w-lg leading-7 text-[#55483d]">Intimate dining experiences for small groups, curated with love and the finest ingredients.</p>
+          <div className="mt-9 flex gap-5">
+            <Button className="rounded-none bg-[#d9c2a7] px-8 py-6 text-xs uppercase text-[#2b2119] hover:bg-[#c9ad8e]" asChild><a href="#booking">Book a Table</a></Button>
+            <Button variant="outline" className="rounded-none border-[#b8a999] bg-transparent px-8 py-6 text-xs uppercase" asChild><a href="#menu">View Menu</a></Button>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-lg">
+          <div className="absolute -right-8 top-16 hidden text-right font-serif text-lg italic text-[#b5a18b] md:block">made<br />with<br />love<br />♡</div>
+          <div className="rotate-0 bg-white p-5 shadow-xl">
+            <div className="flex aspect-[4/3] items-center justify-center bg-[#d8c6b1] text-center">
+              <div className="px-8">
+                <p className="font-serif text-3xl">Ruth&apos;s Image</p>
+                <p className="mt-3 text-sm text-[#6c5949]">Place the uploaded Ruth photo here</p>
+              </div>
+            </div>
+          </div>
+          <div className="absolute -right-7 bottom-6 hidden h-44 w-20 rounded-full border-l-2 border-[#798b65] md:block" />
+        </div>
+      </section>
+
+      <section id="experience" className="border-y border-[#d9cbbd]">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-[1.1fr_1fr]">
+          <div className="grid grid-cols-3 divide-x divide-[#d9cbbd] px-8 py-10 text-center">
+            <div className="px-5"><Users className="mx-auto mb-4" /><h3 className="text-xs uppercase">Intimate Dining</h3><p className="mt-3 text-xs leading-5">Perfect for small groups of 2–12 guests</p></div>
+            <div className="px-5"><UtensilsCrossed className="mx-auto mb-4" /><h3 className="text-xs uppercase">Pre-Booked Experience</h3><p className="mt-3 text-xs leading-5">Every meal is prepared with love, just for you</p></div>
+            <div className="px-5"><CreditCard className="mx-auto mb-4" /><h3 className="text-xs uppercase">Easy & Secure</h3><p className="mt-3 text-xs leading-5">Simple advance payment to confirm booking</p></div>
+          </div>
+          <div className="hidden bg-[#cdb89f] md:block">
+            <div className="flex h-full min-h-48 items-center justify-center bg-[#dac7b1] p-8 text-center font-serif text-3xl">Table Setting Image</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" className="mx-auto max-w-7xl px-8 py-12">
+        <div className="mb-8 text-center">
+          <h2 className="font-serif text-2xl uppercase tracking-widest">Our Menu</h2>
+          <div className="mx-auto mt-2 flex w-52 items-center gap-3"><span className="h-px flex-1 bg-[#9d8d7d]" /><span className="text-xs">♥</span><span className="h-px flex-1 bg-[#9d8d7d]" /></div>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid border border-[#d7c8b8] bg-[#fbf7f0] md:grid-cols-[0.9fr_1fr]">
+            <div className="flex min-h-48 items-center justify-center bg-[#d4c1aa] font-serif text-2xl">Veg Food Image</div>
+            <div className="p-7"><h3 className="font-serif text-xl uppercase text-[#3f6d3c]">Vegetarian</h3><p className="mt-3 text-sm">Wholesome. Flavorful. Soulful.</p><ul className="mt-5 space-y-2 text-sm"><li>• Starters</li><li>• Mains</li><li>• Accompaniments</li><li>• Desserts</li></ul><a href="#booking" className="mt-6 inline-block text-xs uppercase tracking-wider">View Veg Menu →</a></div>
+          </div>
+          <div className="grid border border-[#d7c8b8] bg-[#fbf7f0] md:grid-cols-[0.9fr_1fr]">
+            <div className="flex min-h-48 items-center justify-center bg-[#c7a88a] font-serif text-2xl">Non-Veg Food Image</div>
+            <div className="p-7"><h3 className="font-serif text-xl uppercase text-[#8b3d2d]">Non-Vegetarian</h3><p className="mt-3 text-sm">Rich. Tempting. Satisfying.</p><ul className="mt-5 space-y-2 text-sm"><li>• Starters</li><li>• Mains</li><li>• Accompaniments</li><li>• Desserts</li></ul><a href="#booking" className="mt-6 inline-block text-xs uppercase tracking-wider">View Non-Veg Menu →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" className="border-y border-[#d9cbbd]">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-[0.75fr_1.25fr]">
+          <div id="about" className="border-r border-[#d9cbbd] px-8 py-12">
+            <h2 className="font-serif text-2xl uppercase tracking-widest">About Ruth</h2>
+            <div className="mt-3 h-px w-36 bg-[#9d8d7d]" />
+            <p className="mt-7 max-w-sm text-sm leading-7">Cooking has always been my way of expressing love. At Ruth&apos;s Table, I welcome you to experience heartfelt meals, made with love and the finest ingredients, for you and your loved ones.</p>
+            <p className="mt-8 font-serif text-xl italic">— Ruth ♥</p>
+          </div>
+          <div className="px-8 py-12">
+            <h2 className="font-serif text-2xl uppercase tracking-widest">Book Your Table</h2>
+            <p className="mt-2 text-xs">For 2 to 12 guests • Advance payment required</p>
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
+              <label className="text-xs">Your Name<input name="name" value={form.name} onChange={update} placeholder="Enter your name" className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+              <label className="text-xs">Phone Number<input name="phone" value={form.phone} onChange={update} placeholder="Enter your number" className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+              <label className="text-xs">Number of Guests<input name="guests" value={form.guests} onChange={update} placeholder="Select guests" className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+              <label className="text-xs">Date<input type="date" name="date" value={form.date} onChange={update} className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+              <label className="text-xs">Time<input type="time" name="time" value={form.time} onChange={update} className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+              <label className="text-xs">Veg or Non-Veg Preference<select name="preference" value={form.preference} onChange={update} className="mt-1 w-full border border-[#cdbdad] bg-transparent px-3 py-2"><option value="">Select preference</option><option>Vegetarian</option><option>Non-Vegetarian</option><option>Mixed Group</option><option>Jain / No Onion No Garlic</option></select></label>
+              <label className="text-xs md:col-span-2">Any Allergies or Special Requests?<textarea name="note" value={form.note} onChange={update} placeholder="Let us know..." className="mt-1 h-20 w-full border border-[#cdbdad] bg-transparent px-3 py-2" /></label>
+            </div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <Button className="rounded-none bg-[#3f6d3c] text-white hover:bg-[#315b30]" asChild><a href={`https://wa.me/${whatsappNumber}?text=${bookingText}`} target="_blank" rel="noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Send Booking via WhatsApp</a></Button>
+              <Button className="rounded-none bg-[#d9c2a7] text-[#2b2119] hover:bg-[#c9ad8e]" asChild><a href={paymentLink} target="_blank" rel="noreferrer"><CreditCard className="mr-2 h-4 w-4" />Pay Advance</a></Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" className="mx-auto grid max-w-7xl gap-8 px-8 py-8 md:grid-cols-4">
+        <div><div className="font-serif text-3xl italic">Ruth&apos;s Table</div><div className="mt-2 text-[9px] uppercase tracking-[0.35em]">Meals & Memories Are Made Here</div></div>
+        <div><h4 className="mb-3 text-xs uppercase">Contact</h4><p className="flex gap-2 text-sm"><Phone size={16} /> +91 98112 66627</p><p className="mt-2 flex gap-2 text-sm"><Instagram size={16} /> @ruths.table</p></div>
+        <div><h4 className="mb-3 text-xs uppercase">Location</h4><p className="flex gap-2 text-sm"><MapPin size={16} /> Your Location, City</p></div>
+        <div><h4 className="mb-3 text-xs uppercase">Follow Along</h4><p className="text-sm leading-6">A glimpse of our table, our meals, our memories.</p></div>
+      </footer>
+    </main>
+  );
+}
