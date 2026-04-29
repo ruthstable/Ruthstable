@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ruth's Table</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin:0; font-family: Georgia, serif; background:#f7f1e8; color:#2b2119; }
+    header { padding:25px 8%; display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-size:38px; font-style:italic; }
+    .tag { font-size:10px; letter-spacing:4px; text-transform:uppercase; }
+    a.button, button { background:#d9c2a7; color:#2b2119; padding:14px 24px; border:0; text-decoration:none; text-transform:uppercase; }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:60px 8%; align-items:center; }
+    h1 { font-size:70px; margin:10px 0; font-weight:400; }
+    h2 { font-size:34px; font-weight:400; }
+    .image-box { background:white; padding:20px; box-shadow:0 10px 30px #0002; }
+    .placeholder { height:360px; background:#d8c6b1; display:flex; align-items:center; justify-content:center; text-align:center; }
+    section { padding:60px 8%; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { background:#fbf7f0; padding:30px; border:1px solid #d7c8b8; }
+    .menu { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    input, select, textarea { width:100%; padding:12px; margin:8px 0 18px; border:1px solid #cdbdad; background:transparent; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    footer { padding:35px 8%; border-top:1px solid #d9cbbd; }
+    @media(max-width:800px){
+      .hero,.menu,.cards,.form-grid { grid-template-columns:1fr; }
+      h1 { font-size:48px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Ruth's Table</div>
+    <div class="tag">Meals & Memories Are Made Here</div>
+  </div>
+  <a class="button" href="#booking">Book a Table</a>
+</header>
+
+<div class="hero">
+  <div>
+    <p>WELCOME TO</p>
+    <h1>Ruth's Table</h1>
+    <h2>A warm table. A soulful meal.</h2>
+    <p>Intimate dining experiences for small groups, curated with love and the finest ingredients.</p>
+    <br>
+    <a class="button" href="#booking">Book a Table</a>
+  </div>
+
+  <div class="image-box">
+    <div class="placeholder">
+      Replace this with Ruth’s image
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="cards">
+    <div class="card">
+      <h3>Intimate Dining</h3>
+      <p>Perfect for small groups of 2–12 guests.</p>
+    </div>
+    <div class="card">
+      <h3>Pre-Booked Experience</h3>
+      <p>Every meal is prepared specially for your booking.</p>
+    </div>
+    <div class="card">
+      <h3>Easy Payment</h3>
+      <p>Advance payment confirms your table.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Our Menu</h2>
+  <div class="menu">
+    <div class="card">
+      <h3>Vegetarian</h3>
+      <p>Wholesome, flavourful and soulful.</p>
+      <ul>
+        <li>Starters</li>
+        <li>Main Course</li>
+        <li>Accompaniments</li>
+        <li>Dessert</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Non-Vegetarian</h3>
+      <p>Rich, tempting and satisfying.</p>
+      <ul>
+        <li>Small Plates</li>
+        <li>Main Course</li>
+        <li>Accompaniments</li>
+        <li>Dessert</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book Your Table</h2>
+  <p>For 2 to 12 guests. Advance payment required.</p>
+
+  <form onsubmit="sendWhatsApp(); return false;">
+    <div class="form-grid">
+      <input id="name" placeholder="Your Name" required>
+      <input id="phone" placeholder="Phone Number" required>
+      <input id="guests" placeholder="Number of Guests" required>
+      <input id="date" type="date" required>
+      <input id="time" type="time" required>
+      <select id="preference" required>
+        <option value="">Veg or Non-Veg Preference</option>
+        <option>Vegetarian</option>
+        <option>Non-Vegetarian</option>
+        <option>Mixed Group</option>
+        <option>Jain / No Onion No Garlic</option>
+      </select>
+    </div>
+
+    <textarea id="note" placeholder="Any allergies or special request?"></textarea>
+
+    <button type="submit">Send Booking on WhatsApp</button>
+    <a class="button" href="upi://pay?pa=9811266627@ptyes&pn=Ruth%27s%20Table&cu=INR">Pay Advance</a>
+  </form>
+</section>
+
+<footer>
+  <h3>Ruth's Table</h3>
+  <p>Contact: +91 98112 66627</p>
+  <p>Website: ruthstable.in</p>
+</footer>
+
+<script>
+function sendWhatsApp() {
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  var guests = document.getElementById("guests").value;
+  var date = document.getElementById("date").value;
+  var time = document.getElementById("time").value;
+  var preference = document.getElementById("preference").value;
+  var note = document.getElementById("note").value;
+
+  var message =
+    "Hello Ruth's Table, I would like to book a table.%0A%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Guests: " + guests + "%0A" +
+    "Date: " + date + "%0A" +
+    "Time: " + time + "%0A" +
+    "Food Preference: " + preference + "%0A" +
+    "Notes: " + note;
+
+  window.open("https://wa.me/919811266627?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
